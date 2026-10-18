@@ -1,0 +1,8 @@
+ets-config.json
+__pycache__/
+*.pyc
+ets_answers.txt
+dist/
+build/
+*.spec
+*.lnk

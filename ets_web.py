@@ -1,5 +1,6 @@
 import json
 import os
+import sys
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -18,7 +19,20 @@ MIME = {
     ".ico": "image/x-icon",
 }
 
-current_root = ets_config.load_root()
+
+def choose_root():
+    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    if args:
+        d = os.path.expandvars(os.path.expanduser(args[0].strip()))
+        if os.path.isdir(d):
+            try:
+                return ets_config.save_root(d)
+            except Exception:
+                return ets_config.load_root()
+    return ets_config.load_root()
+
+
+current_root = choose_root()
 
 
 def log(msg):

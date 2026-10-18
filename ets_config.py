@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 CONFIG_NAME = "ets-config.json"
+ENV_NAME = "ETS_ROOT"
 
 
 def project_dir():
@@ -21,7 +22,7 @@ def default_root():
     return str(home / "ETS")
 
 
-def load_root():
+def from_config():
     cp = config_path()
     if os.path.isfile(cp):
         try:
@@ -29,9 +30,23 @@ def load_root():
                 data = json.load(f)
             d = data.get("root", "")
             if d and os.path.isdir(d):
-                return d
+                return os.path.abspath(d)
         except Exception:
             pass
+        try:
+            os.remove(cp)
+        except OSError:
+            pass
+    return None
+
+
+def load_root():
+    env = os.environ.get(ENV_NAME, "").strip()
+    if env and os.path.isdir(env):
+        return os.path.abspath(env)
+    d = from_config()
+    if d:
+        return d
     return default_root()
 
 
