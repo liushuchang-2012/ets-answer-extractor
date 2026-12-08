@@ -1,56 +1,74 @@
-<!doctype html>
-<html lang="zh-CN">
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="full">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ETS 试卷答案提取</title>
-<link rel="stylesheet" href="css/style.css">
+<title>ETS 试卷答案</title>
+<link rel="stylesheet" href="css/style.css?v=18">
 </head>
 <body>
-<header>
-  <span class="dot" aria-hidden="true"></span>
-  <h1>ETS 试卷答案提取</h1>
-  <p>数据目录：<span id="curDir">加载中…</span></p>
+
+<header class="bar">
+  <div class="brand">
+    <h1>ETS<i>试卷答案</i></h1>
+    <p class="dir" id="curDir" title="数据目录">—</p>
+  </div>
+
+  <div class="bar-tools">
+    <div class="switch" id="modeSwitch" role="group" aria-label="显示模式">
+      <button type="button" data-mode="full" aria-pressed="true">详细</button>
+      <button type="button" data-mode="brief" aria-pressed="false">简洁</button>
+    </div>
+    <button type="button" class="ghost" id="btnRail" aria-expanded="false" aria-controls="paperList">目录</button>
+    <button type="button" class="ghost" id="btnOpenDir">打开目录</button>
+    <button type="button" class="ghost" id="btnChangeDir">更改目录</button>
+    <button type="button" class="ghost" id="btnRefresh">刷新</button>
+  </div>
 </header>
-<div class="toolbar">
-  <button id="latestBtn" type="button">载入最新试卷</button>
-  <button id="refreshBtn" type="button" class="ghost">刷新列表</button>
-  <button id="dirBtn" type="button" class="ghost">更改目录</button>
-  <button id="resetBtn" type="button" class="ghost">恢复默认</button>
-  <span id="pathInfo">加载中…</span>
-  <span id="status" aria-live="polite"></span>
-</div>
-<div class="layout">
-  <aside>
-    <h2>试卷列表</h2>
-    <ul id="paperList"></ul>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-head">
+      <span class="label">试卷</span>
+      <span class="count" id="paperCount">0</span>
+    </div>
+    <input class="search" id="search" type="search" placeholder="搜索试卷号…　/" autocomplete="off">
+    <div class="papers" id="paperList" role="navigation" aria-label="试卷列表"></div>
   </aside>
-  <main>
-    <div id="viewer">
-      <div id="viewerHead">
-        <h2 id="viewerTitle">正在加载…</h2>
-        <span id="counts"></span>
-        <span class="spacer"></span>
-        <button id="copyBtn" type="button" class="ghost" disabled>复制全部</button>
-        <button id="downloadBtn" type="button" disabled>下载 .txt</button>
-      </div>
-      <div id="sections"><div class="empty">正在读取数据目录…</div></div>
-    </div>
-  </main>
+
+  <main class="doc" id="doc"></main>
 </div>
-<div id="dirModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dirTitle">
-  <div class="modalBox">
-    <h2 id="dirTitle">更改数据目录</h2>
-    <p class="muted">当前：<span id="modalCur"></span></p>
-    <input id="dirInput" type="text" spellcheck="false" placeholder="C:\Users\用户名\AppData\Roaming\ETS">
-    <div class="row">
-      <span class="spacer"></span>
-      <button id="dirCancel" type="button" class="ghost">取消</button>
-      <button id="dirSave" type="button">保存</button>
+
+<div class="veil" id="veil" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h2 id="mTitle">更改数据目录</h2>
+    <p class="mCur">当前：<code id="mCur">—</code></p>
+
+    <div class="mPath">
+      <button type="button" class="ghost" id="mUp">↑ 上级</button>
+      <input id="mInput" type="text" spellcheck="false" autocomplete="off">
+      <button type="button" class="solid" id="mGo">前往</button>
     </div>
-    <p id="dirMsg" class="msg"></p>
+
+    <ul class="mList" id="mList"></ul>
+
+    <div class="mFoot">
+      <span class="hint" id="mHint">双击文件夹进入，标「数据目录」的可以直接用</span>
+      <div class="mBtns">
+        <button type="button" class="ghost" id="mReset">恢复默认</button>
+        <button type="button" class="ghost" id="mCancel">取消</button>
+        <button type="button" class="solid" id="mUse">用这个目录</button>
+      </div>
+    </div>
   </div>
 </div>
-<script src="js/app.js"></script>
+
+<div class="toast" id="toast" hidden></div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <img id="lbImg" alt="">
+</div>
+
+<script src="js/app.js?v=18"></script>
 </body>
 </html>

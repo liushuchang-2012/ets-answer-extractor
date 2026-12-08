@@ -1,7 +1,21 @@
+# 运行时 / 便携版 Python
+/python/
+
+# 本机配置与产物
 ets-config.json
+ets_answers.txt
 __pycache__/
 *.pyc
-ets_answers.txt
+*.pyo
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 打包中间产物
 dist/
 build/
 *.spec
