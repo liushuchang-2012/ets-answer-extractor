@@ -35,7 +35,7 @@
 
 ### ① 下载 Release 包（解压即用）
 
-到 [Releases](https://github.com/liushuchang-2012/ets-answer-extractor/releases) 下载 `ets-answer-extractor-*.zip`，解压到任意目录：
+到 [Releases](https://github.com/liushuchang-2012/ets-answer-extractor/releases) 下载 `ets-answer-extractor-1.1.0.zip`（155 KB），解压到任意目录：
 
 - **Windows**：双击 `启动.bat`。浏览器自动打开 <http://127.0.0.1:8890/>；那个黑窗口就是服务本体，关掉即停止。
 - **macOS / Linux**：`./start.sh`（首次先 `chmod +x start.sh`）。
